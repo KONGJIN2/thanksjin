@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="진홍진의 미국 영크단 지원서와 이글루, 디어리, 따릉이 UX/UI 프로젝트를 소개합니다.">
+    <meta name="description" content="진홍진의 영크단 지원서와 이글루, 디어리, 따릉이, 라스온, 라스풀 프로젝트를 소개합니다.">
     <link rel="canonical" href="https://kongjin2.github.io/thanksjin/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ko_KR">
     <meta property="og:site_name" content="진홍진 포트폴리오">
-    <meta property="og:title" content="진홍진 포트폴리오 | 미국 영크단 지원서">
+    <meta property="og:title" content="진홍진 포트폴리오 | 영크단 지원서">
     <meta property="og:description" content="안녕하세요, 영크단 지원서와 프로젝트 링크입니다. 감사합니다">
     <meta property="og:url" content="https://kongjin2.github.io/thanksjin/">
     <meta property="og:image" content="https://kongjin2.github.io/thanksjin/img/og-preview.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="진홍진 미국 영크단 지원서">
+    <meta property="og:image:alt" content="진홍진 영크단 지원서">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="진홍진 포트폴리오 | 미국 영크단 지원서">
-    <meta name="twitter:description" content="미국 영크단 지원서와 UX/UI 프로젝트를 확인해 보세요.">
+    <meta name="twitter:title" content="진홍진 포트폴리오 | 영크단 지원서">
+    <meta name="twitter:description" content="영크단 지원서와 UX/UI 프로젝트를 확인해 보세요.">
     <meta name="twitter:image" content="https://kongjin2.github.io/thanksjin/img/og-preview.png">
     <title>진홍진 포트폴리오 사이트</title>
     <style>
@@ -42,8 +43,7 @@
         body {
             margin: 0;
             min-width: 320px;
-            height: 100svh;
-            overflow: hidden;
+            min-height: 100svh;
             color: var(--ink);
             background: var(--surface);
             font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -60,12 +60,8 @@
 
         .page {
             width: min(1440px, 100%);
-            height: 100svh;
             margin: 0 auto;
             padding: 28px clamp(20px, 4vw, 64px) 44px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
         }
 
         .header {
@@ -116,9 +112,7 @@
         .projects {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: clamp(14px, 2vw, 28px);
-            min-height: 0;
-            flex: 1;
+            gap: 42px clamp(14px, 2vw, 28px);
         }
 
         .project {
@@ -130,8 +124,7 @@
         .thumb {
             position: relative;
             display: block;
-            height: calc(100% - 92px);
-            min-height: 0;
+            height: clamp(12rem, 42svh, 35rem);
             overflow: hidden;
             border-radius: 2px;
             background: #ddd;
@@ -158,7 +151,15 @@
             height: 100%;
             object-fit: cover;
             object-position: top center;
-            transition: transform 500ms cubic-bezier(.2,.7,.2,1);
+            transition: transform 500ms cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .site-preview::after {
+            content: "사이트 보기  ↗";
+        }
+
+        .site-preview img {
+            object-position: center;
         }
 
         .document-cover {
@@ -172,6 +173,10 @@
 
         .document-cover::after {
             content: "지원서 보기  ↗";
+        }
+
+        .recommendation-cover::after {
+            content: "추천서 보기  ↗";
         }
 
         .document-kicker {
@@ -196,6 +201,7 @@
             line-height: 1.3;
             letter-spacing: 0.06em;
             opacity: 0.64;
+            text-align: end;
         }
 
         .project:hover .thumb img,
@@ -238,12 +244,14 @@
 
         .project-links {
             display: flex;
+            flex-wrap: wrap;
             grid-column: 2 / -1;
             gap: 7px;
             margin-top: 1px;
         }
 
-        .project-link {
+        .project-link,
+        .project-role {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -253,6 +261,10 @@
             border-radius: 999px;
             font-size: 0.72rem;
             font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .project-link {
             transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
         }
 
@@ -270,16 +282,8 @@
         }
 
         @media (max-width: 900px) {
-            body {
-                height: auto;
-                overflow-y: auto;
-            }
-
             .page {
-                height: auto;
-                min-height: 100svh;
                 padding: 18px 16px 40px;
-                overflow: visible;
             }
 
             .header {
@@ -305,8 +309,6 @@
 
             .projects {
                 grid-template-columns: 1fr;
-                grid-template-rows: none;
-                gap: 42px;
             }
 
             .project {
@@ -329,7 +331,6 @@
 
             .project-links {
                 grid-column: 2 / -1;
-                flex-wrap: wrap;
                 margin-top: 3px;
             }
 
@@ -348,16 +349,24 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .thumb img, .thumb::after { transition: none; }
+            html {
+                scroll-behavior: auto;
+            }
+
+            .thumb img,
+            .thumb::after {
+                transition: none;
+            }
         }
     </style>
 </head>
+
 <body>
     <main class="page">
         <header class="header">
             <a class="brand" href="./" aria-label="프로젝트 홈">진홍진 포트폴리오</a>
-            <span class="pdf"><a href="./docx/진홍진_미국_라스온_영크단_지원서_최종본.pdf" download="진홍진_미국_라스온_영크단_지원서_최종본.pdf">이력서 PDF 다운로드</a></span>
+            <span class="pdf"><a href="./docx/진홍진%20라스온%20영크단%20지원서.pdf" download="진홍진 라스온 영크단 지원서.pdf">이력서 PDF
+                    다운로드</a></span>
         </header>
 
         <section class="intro" aria-labelledby="page-title">
@@ -367,9 +376,24 @@
 
         <section class="projects" aria-label="프로젝트 목록">
             <article class="project">
-                <a class="thumb document-cover" href="./docx/index.html" aria-label="미국 영크단 지원서 보기">
+                <a class="thumb document-cover recommendation-cover" href="./docx/2026%20영크단%20추천서%20진홍진.pdf" aria-label="영크단 추천서 PDF 보기">
+                    <span class="document-kicker">2026 · 영크단</span>
+                    <strong class="document-name">영크단<br>추천서<small>HONGJIN JIN</small></strong>
+                </a>
+                <div class="meta">
+                    <span class="number">02</span>
+                    <h2 class="title">추천서</h2>
+                    <span class="type">PDF</span>
+                    <div class="project-links">
+                        <a class="project-link" href="./docx/2026%20영크단%20추천서%20진홍진.pdf">PDF 보기</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project">
+                <a class="thumb document-cover" href="./docx/index.html" aria-label="영크단 지원서 보기">
                     <span class="document-kicker">LAS-ON · APPLICATION</span>
-                    <strong class="document-name">미국 영크단<br>지원서<small>HONGJIN JIN</small></strong>
+                    <strong class="document-name">영크단<br>지원서<small>HONGJIN JIN</small></strong>
                 </a>
                 <div class="meta">
                     <span class="number">01</span>
@@ -382,16 +406,47 @@
             </article>
 
             <article class="project">
+                <a class="thumb site-preview" href="./lason/index.html" aria-label="라스온 사이트 보기">
+                    <img src="./img/lason-preview.jpg" alt="" loading="lazy">
+                </a>
+                <div class="meta">
+                    <span class="number">03</span>
+                    <h2 class="title">라스온</h2>
+                    <span class="type">WEB</span>
+                    <div class="project-links">
+                        <a class="project-link" href="./lason/index.html">사이트 보기</a>
+                        <span class="project-role">퍼블리싱 및 기획</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project">
+                <a class="thumb site-preview" href="./laspool/index.html" aria-label="라스풀 사이트 보기">
+                    <img src="./img/laspool-preview.jpg" alt="" loading="lazy">
+                </a>
+                <div class="meta">
+                    <span class="number">04</span>
+                    <h2 class="title">라스풀</h2>
+                    <span class="type">WEB</span>
+                    <div class="project-links">
+                        <a class="project-link" href="./laspool/index.html">사이트 보기</a>
+                        <span class="project-role">퍼블리싱 및 기획</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project">
                 <a class="thumb" href="./igloo/index.html" aria-label="이글루 기획서 보기">
                     <img src="./img/igloo_uxui.png" alt="이글루 UX/UI 프로젝트 미리보기">
                 </a>
                 <div class="meta">
-                    <span class="number">02</span>
+                    <span class="number">05</span>
                     <h2 class="title">이글루</h2>
                     <span class="type">UX/UI</span>
                     <div class="project-links">
                         <a class="project-link" href="./igloo/index.html">기획서</a>
-                        <a class="project-link" href="https://kongjin2.github.io/igloo/" target="_blank" rel="noopener noreferrer">사이트 ↗</a>
+                        <a class="project-link" href="https://kongjin2.github.io/igloo/" target="_blank"
+                            rel="noopener noreferrer">사이트 ↗</a>
                     </div>
                 </div>
             </article>
@@ -401,12 +456,13 @@
                     <img src="./img/dearie_uxui.png" alt="디어리 UX/UI 프로젝트 미리보기">
                 </a>
                 <div class="meta">
-                    <span class="number">03</span>
+                    <span class="number">06</span>
                     <h2 class="title">디어리</h2>
                     <span class="type">UX/UI</span>
                     <div class="project-links">
                         <a class="project-link" href="./dearie/index.html">기획서</a>
-                        <a class="project-link" href="https://dearie-app-v3.vercel.app/" target="_blank" rel="noopener noreferrer">사이트 ↗</a>
+                        <a class="project-link" href="https://dearie-app-v3.vercel.app/" target="_blank"
+                            rel="noopener noreferrer">사이트 ↗</a>
                     </div>
                 </div>
             </article>
@@ -416,7 +472,7 @@
                     <img src="./img/bike-UXUI.png" alt="따릉이 UX/UI 프로젝트 미리보기">
                 </a>
                 <div class="meta">
-                    <span class="number">04</span>
+                    <span class="number">07</span>
                     <h2 class="title">따릉이</h2>
                     <span class="type">UX/UI</span>
                     <div class="project-links">
@@ -427,4 +483,5 @@
         </section>
     </main>
 </body>
+
 </html>
